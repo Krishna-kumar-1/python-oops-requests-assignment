@@ -1,0 +1,22 @@
+class BankAccount:
+    def __init__(self, owner, balance=0):
+        self.owner = owner
+        self.__balance = balance
+
+    def deposit(self, amount):
+        self.__balance += amount
+
+    def withdraw(self, amount):
+        if amount <= self.__balance:
+            self.__balance -= amount
+        else:
+            print("Insufficient funds")
+
+    def get_balance(self):
+        return self.__balance
+
+
+if __name__ == "__main__":
+    acc = BankAccount("Alice", 100)
+    acc.deposit(50)
+    print(acc.get_balance())
